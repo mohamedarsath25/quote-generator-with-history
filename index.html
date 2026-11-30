@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator with History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-icon">❝</div>
+      <div><p class="eyebrow">A LITTLE INSPIRATION</p><h1>Quote Generator</h1></div>
+      <span class="top-tag">DAILY WORDS</span>
+    </header>
+
+    <section class="main-grid">
+      <section class="quote-panel">
+        <div class="section-label"><span class="sparkle">✦</span> YOUR MOMENT OF INSPIRATION</div>
+        <div id="current-quote" class="quote-display">
+          <div class="quote-mark">“</div>
+          <p class="quote-text">The best way to get started is to quit talking and begin doing.</p>
+          <p class="quote-author">— Walt Disney</p>
+        </div>
+        <button id="new-quote" class="generate-button" type="button">
+          <span class="button-icon">↻</span> Generate New Quote
+        </button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="history-panel">
+        <div class="history-heading">
+          <div><h2>Quote History</h2><p>Your recently saved inspiration</p></div>
+          <span id="history-count" class="count">0</span>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="empty-state">Your saved quotes will appear here.</div>
+        </div>
+      </aside>
+    </section>
+    <footer>Quotes provided by ZenQuotes · History stored in SQLite</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
